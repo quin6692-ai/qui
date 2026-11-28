@@ -1,0 +1,212 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fdf8f2;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background-color: #8b0000;
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 4px solid #ffd700;
+}
+
+header h1 {
+    font-size: 28px;
+    color: #ffd700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 16px;
+    color: #fff5e6;
+}
+
+/* Thanh điều hướng 4 mục nhảy trang */
+nav {
+    background-color: #5c0000;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 18px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+    background-color: #ffd700;
+    color: #8b0000;
+}
+
+/* Khung nội dung chính */
+.container {
+    flex: 1;
+    max-width: 1050px;
+    width: 92%;
+    margin: 30px auto;
+}
+
+section {
+    background: #fff;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid #8b0000;
+}
+
+section h2 {
+    color: #8b0000;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #ffd700;
+}
+
+section h3 {
+    color: #a80000;
+    margin: 12px 0 8px 0;
+}
+
+/* Xếp 3 hình ảnh nằm ngang hàng nhau trên màn hình */
+.section-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/* Đóng khung từng hình ảnh */
+.img-thumb {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    border: 3px solid #ffd700;
+    outline: 2px solid #8b0000;
+    border-radius: 8px;
+    padding: 4px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease;
+}
+
+.img-thumb:hover {
+    transform: scale(1.03);
+}
+
+/* Phần chữ mô tả trải rộng hết 3 cột nằm dưới 3 khung hình */
+.section-box > div {
+    grid-column: 1 / -1;
+    background-color: #fffaf5;
+    padding: 15px 18px;
+    border-radius: 8px;
+    border-left: 4px solid #d35400;
+}
+
+/* Bảng giá */
+table {
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+}
+
+th {
+    background-color: #8b0000 !important;
+    color: #fff;
+}
+
+/* Form đăng ký */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group > label {
+    display: block;
+    font-weight: bold;
+    color: #8b0000;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.radio-group,
+.checkbox-group {
+    list-style: none;
+    padding-left: 5px;
+}
+
+.radio-group li,
+.checkbox-group li {
+    margin-bottom: 6px;
+}
+
+.btn-submit, .btn-link {
+    display: inline-block;
+    background-color: #8b0000;
+    color: #ffd700;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-submit:hover, .btn-link:hover {
+    background-color: #a80000;
+}
+
+/* Footer */
+footer {
+    background-color: #2c2c2c;
+    color: #ddd;
+    text-align: center;
+    padding: 20px;
+    line-height: 1.8;
+    margin-top: auto;
+}
+
+/* Tự động xếp dọc khi thu nhỏ màn hình điện thoại */
+@media (max-width: 768px) {
+    .section-box {
+        grid-template-columns: 1fr;
+    }
+}
